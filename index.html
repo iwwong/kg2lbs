@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>i like croissants and lbs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600&family=Roboto+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── Reset & Base ───────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #0b0c0e;
+      --surface:     #131519;
+      --surface2:    #1c1f26;
+      --border:      #2a2d36;
+      --accent:      #B1E1FC;
+      --accent-dim:  #6ab4d8;
+      --accent-glow: rgba(177, 225, 252, 0.18);
+      --text-primary: #f0eee8;
+      --text-muted:  #5a5e6a;
+      --text-label:  #888c99;
+      --danger:      #e85a5a;
+      --copied:      #6ae8a8;
+      --font-display: 'Oswald', sans-serif;
+      --font-mono:    'Roboto Mono', monospace;
+      --radius:       12px;
+      --radius-lg:    18px;
+
+      /* HERE TO CHANGE IMAGE OPACITY AND SIZE */
+      --croissant-size:    50px;
+      --croissant-opacity: 0.4;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior: none;
+    }
+
+    body {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px env(safe-area-inset-bottom);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ── Atmospheric background ─────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 20% 80%, rgba(177,225,252,0.04) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 10%, rgba(100,120,200,0.04) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Subtle grid texture */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── App Shell ──────────────────────────────── */
+    .app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* ── Header ─────────────────────────────────── */
+    .header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .header-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(13px, 3vw, 15px);
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .header-formula {
+      font-family: var(--font-mono);
+      font-size: clamp(10px, 2.5vw, 12px);
+      color: var(--text-muted);
+      margin-top: 6px;
+      letter-spacing: 0.08em;
+      opacity: 0.6;
+    }
+
+    /* ── Card ───────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ── Top Row: Input + Button ────────────────── */
+    .top-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-end;
+    }
+
+    /* ── Floating croissants ────────────────────── */
+
+    /* HERE TO CHANGE IMAGE OPACITY AND SIZE */
+    .croissant-bg {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: var(--croissant-opacity);
+      width: var(--croissant-size);
+      height: var(--croissant-size);
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-select: none;
+      animation: var(--drift-name) var(--float-dur, 28s) ease-in-out infinite var(--float-delay, 0s);
+    }
+
+    @keyframes drift-a {
+      0%   { transform: translate(0,     0)      rotate(-18deg); }
+      25%  { transform: translate(12vw,  -14vh)  rotate(-8deg);  }
+      55%  { transform: translate(6vw,   -28vh)  rotate(-22deg); }
+      80%  { transform: translate(-8vw,  -16vh)  rotate(-12deg); }
+      100% { transform: translate(0,     0)      rotate(-18deg); }
+    }
+
+    @keyframes drift-b {
+      0%   { transform: translate(0,    0)      rotate(28deg);  }
+      30%  { transform: translate(-14vw, 10vh)  rotate(18deg);  }
+      60%  { transform: translate(-6vw,  24vh)  rotate(36deg);  }
+      85%  { transform: translate(10vw,  14vh)  rotate(22deg);  }
+      100% { transform: translate(0,    0)      rotate(28deg);  }
+    }
+
+    @keyframes drift-c {
+      0%   { transform: translate(0,    0)      rotate(-5deg);  }
+      20%  { transform: translate(-10vw, -18vh) rotate(4deg);   }
+      50%  { transform: translate(16vw,  -10vh) rotate(-14deg); }
+      75%  { transform: translate(8vw,   8vh)   rotate(2deg);   }
+      100% { transform: translate(0,    0)      rotate(-5deg);  }
+    }
+
+    @keyframes drift-d {
+      0%   { transform: translate(0,     0)     rotate(42deg);  }
+      35%  { transform: translate(12vw,  16vh)  rotate(30deg);  }
+      65%  { transform: translate(-10vw, 22vh)  rotate(52deg);  }
+      90%  { transform: translate(-4vw,  8vh)   rotate(38deg);  }
+      100% { transform: translate(0,     0)     rotate(42deg);  }
+    }
+
+    @keyframes drift-e {
+      0%   { transform: translate(0,    0)      rotate(-32deg); }
+      40%  { transform: translate(18vw, -12vh)  rotate(-20deg); }
+      70%  { transform: translate(10vw,  16vh)  rotate(-38deg); }
+      100% { transform: translate(0,    0)      rotate(-32deg); }
+    }
+
+    .input-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-label);
+      padding-left: 2px;
+    }
+
+    .kg-input {
+      width: 100%;
+      background: var(--surface2);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      font-family: var(--font-mono);
+      font-size: clamp(22px, 6vw, 28px);
+      font-weight: 400;
+      color: var(--text-primary);
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      caret-color: var(--accent);
+      min-height: 62px;
+    }
+
+    .kg-input::placeholder {
+      color: var(--text-muted);
+      opacity: 0.5;
+    }
+
+    .kg-input:focus {
+      border-color: var(--accent-dim);
+      box-shadow: 0 0 0 3px rgba(177,225,252,0.1);
+    }
+
+    /* Remove number input spinners */
+    .kg-input::-webkit-outer-spin-button,
+    .kg-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+    .kg-input[type=number] { -moz-appearance: textfield; }
+
+    /* ── Convert Button ─────────────────────────── */
+    .convert-btn {
+      flex-shrink: 0;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius);
+      padding: 0 22px;
+      min-height: 62px;
+      min-width: 100px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(14px, 3.5vw, 16px);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      outline: none;
+      transition: transform 0.12s, box-shadow 0.15s, background 0.15s;
+      -webkit-tap-highlight-color: transparent;
+      align-self: flex-end;
+      box-shadow: 0 4px 20px rgba(177,225,252,0.2);
+    }
+
+    .convert-btn:hover {
+      background: #7ec8f0;
+      box-shadow: 0 4px 28px rgba(177,225,252,0.35);
+    }
+
+    .convert-btn:active {
+      transform: scale(0.95);
+      box-shadow: 0 2px 10px rgba(177,225,252,0.15);
+    }
+
+    .convert-btn:focus-visible {
+      box-shadow: 0 0 0 3px rgba(177,225,252,0.4);
+    }
+
+    /* ── Divider ────────────────────────────────── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 2px 0;
+    }
+
+    /* ── Output Section ─────────────────────────── */
+    .output-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .output-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .output-tap-hint {
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .output-tap-hint.visible {
+      opacity: 1;
+    }
+
+    .output-field {
+      position: relative;
+      background: var(--surface2);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      min-height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: default;
+      transition:
+        border-color 0.2s,
+        box-shadow 0.2s,
+        transform 0.1s;
+      user-select: none;
+      -webkit-user-select: none;
+      gap: 12px;
+    }
+
+    .output-field.has-value {
+      border-color: var(--accent-dim);
+      cursor: pointer;
+    }
+
+    .output-field.has-value:hover {
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .output-field.has-value:active,
+    .output-field.tapping {
+      transform: scale(0.985);
+      box-shadow: 0 0 0 4px var(--accent-glow);
+    }
+
+    .output-number {
+      font-family: var(--font-mono);
+      font-size: clamp(36px, 10vw, 52px);
+      font-weight: 300;
+      color: var(--text-muted);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      transition: color 0.2s;
+      flex: 1;
+    }
+
+    .output-number.has-value {
+      color: var(--accent);
+    }
+
+    .output-unit {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(18px, 4.5vw, 22px);
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      align-self: flex-end;
+      padding-bottom: 4px;
+      flex-shrink: 0;
+    }
+
+    /* glow layer when value present */
+    .output-field.has-value::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: calc(var(--radius) - 1px);
+      background: radial-gradient(ellipse at 30% 50%, rgba(177,225,252,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* ── Copy Feedback ──────────────────────────── */
+    .copy-feedback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: calc(var(--radius) - 1px);
+      background: rgba(11, 12, 14, 0.82);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(18px, 4.5vw, 22px);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--copied);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .copy-feedback.show {
+      opacity: 1;
+    }
+
+    /* ── Error state ────────────────────────────── */
+    .kg-input.error {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(232, 90, 90, 0.12);
+      animation: shake 0.28s ease;
+    }
+
+    @keyframes shake {
+      0%   { transform: translateX(0); }
+      25%  { transform: translateX(-5px); }
+      50%  { transform: translateX(5px); }
+      75%  { transform: translateX(-3px); }
+      100% { transform: translateX(0); }
+    }
+
+    /* ── Responsive tweaks ──────────────────────── */
+    @media (max-width: 360px) {
+      .card { padding: 22px 18px; }
+      .convert-btn { min-width: 84px; padding: 0 16px; }
+    }
+
+    @media (min-width: 600px) {
+      .card { padding: 36px 32px; gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating background croissants — fixed to viewport, drift freely -->
+  <img src="images/croissant.png" class="croissant-bg" aria-hidden="true"
+       style="--croissant-size:70px; --drift-name:drift-a; --float-dur:32s; --float-delay:0s;    top:8vh;  left:5vw;" />
+  <img src="images/croissant.png" class="croissant-bg" aria-hidden="true"
+       style="--croissant-size:52px; --drift-name:drift-b; --float-dur:25s; --float-delay:-7s;  top:6vh;  left:78vw;" />
+  <img src="images/croissant.png" class="croissant-bg" aria-hidden="true"
+       style="--croissant-size:64px; --drift-name:drift-c; --float-dur:38s; --float-delay:-14s; top:72vh; left:8vw;" />
+  <img src="images/croissant.png" class="croissant-bg" aria-hidden="true"
+       style="--croissant-size:46px; --drift-name:drift-d; --float-dur:22s; --float-delay:-4s;  top:78vh; left:74vw;" />
+  <img src="images/croissant.png" class="croissant-bg" aria-hidden="true"
+       style="--croissant-size:42px; --drift-name:drift-e; --float-dur:44s; --float-delay:-20s; top:42vh; left:88vw;" />
+  <img src="images/croissant.png" class="croissant-bg" aria-hidden="true"
+       style="--croissant-size:58px; --drift-name:drift-c; --float-dur:29s; --float-delay:-9s;  top:28vh; left:92vw;" />
+  <img src="images/croissant.png" class="croissant-bg" aria-hidden="true"
+       style="--croissant-size:36px; --drift-name:drift-a; --float-dur:41s; --float-delay:-18s; top:55vh; left:2vw;" />
+  <img src="images/croissant.png" class="croissant-bg" aria-hidden="true"
+       style="--croissant-size:48px; --drift-name:drift-e; --float-dur:27s; --float-delay:-3s;  top:88vh; left:40vw;" />
+  <img src="images/croissant.png" class="croissant-bg" aria-hidden="true"
+       style="--croissant-size:40px; --drift-name:drift-b; --float-dur:36s; --float-delay:-11s; top:18vh; left:50vw;" />
+  <img src="images/croissant.png" class="croissant-bg" aria-hidden="true"
+       style="--croissant-size:66px; --drift-name:drift-d; --float-dur:20s; --float-delay:-16s; top:62vh; left:55vw;" />
+  <img src="images/croissant.png" class="croissant-bg" aria-hidden="true"
+       style="--croissant-size:44px; --drift-name:drift-a; --float-dur:33s; --float-delay:-5s;  top:35vh; left:28vw;" />
+  <img src="images/croissant.png" class="croissant-bg" aria-hidden="true"
+       style="--croissant-size:54px; --drift-name:drift-c; --float-dur:47s; --float-delay:-22s; top:82vh; left:22vw;" />
+  <img src="images/croissant.png" class="croissant-bg" aria-hidden="true"
+       style="--croissant-size:38px; --drift-name:drift-e; --float-dur:24s; --float-delay:-8s;  top:2vh;  left:36vw;" />
+  <img src="images/croissant.png" class="croissant-bg" aria-hidden="true"
+       style="--croissant-size:60px; --drift-name:drift-b; --float-dur:31s; --float-delay:-13s; top:48vh; left:65vw;" />
+  <img src="images/croissant.png" class="croissant-bg" aria-hidden="true"
+       style="--croissant-size:34px; --drift-name:drift-d; --float-dur:42s; --float-delay:-26s; top:20vh; left:18vw;" />
+
+  <div class="app">
+
+    <header class="header">
+      <div class="header-title">KG → ½ LBS</div>
+      <div class="header-formula">(kg × 2.20462) ÷ 2</div>
+    </header>
+
+    <div class="card">
+
+      <!-- Top Row -->
+      <div class="top-row">
+        <div class="input-section">
+          <label class="field-label" for="kg-input">Kilograms</label>
+          <input
+            class="kg-input"
+            id="kg-input"
+            type="number"
+            inputmode="decimal"
+            placeholder="0"
+            min="0"
+            step="any"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+          />
+        </div>
+        <button class="convert-btn" id="convert-btn" aria-label="Convert">
+          Convert
+        </button>
+      </div>
+
+      <div class="divider" role="separator"></div>
+
+      <!-- Output Section -->
+      <div class="output-section">
+        <div class="output-label-row">
+          <span class="field-label">Result</span>
+          <span class="output-tap-hint" id="tap-hint" aria-hidden="true">Tap to copy</span>
+        </div>
+
+        <div
+          class="output-field"
+          id="output-field"
+          role="button"
+          tabindex="-1"
+          aria-label="Converted result — tap to copy"
+          aria-live="polite"
+        >
+          <span class="output-number" id="output-number">—</span>
+          <span class="output-unit" aria-hidden="true">lbs</span>
+          <div class="copy-feedback" id="copy-feedback" aria-hidden="true">Copied!</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const input       = document.getElementById('kg-input');
+    const btn         = document.getElementById('convert-btn');
+    const outputField = document.getElementById('output-field');
+    const outputNum   = document.getElementById('output-number');
+    const feedback    = document.getElementById('copy-feedback');
+    const tapHint     = document.getElementById('tap-hint');
+
+    let currentValue  = null;
+    let feedbackTimer = null;
+
+    // ── Conversion ──────────────────────────────────
+    function convert() {
+      const raw = input.value.trim();
+      const kg  = parseFloat(raw);
+
+      if (raw === '' || isNaN(kg) || kg < 0) {
+        showError();
+        return;
+      }
+
+      const result = (kg * 2.20462) / 2;
+      currentValue  = Math.round(result * 10) / 10; // 1 decimal
+
+      outputNum.textContent = currentValue.toFixed(1);
+      outputNum.classList.add('has-value');
+      outputField.classList.add('has-value');
+      outputField.setAttribute('tabindex', '0');
+      tapHint.classList.add('visible');
+    }
+
+    // ── Error feedback ───────────────────────────────
+    function showError() {
+      input.classList.remove('error');
+      void input.offsetWidth; // reflow to re-trigger animation
+      input.classList.add('error');
+      setTimeout(() => input.classList.remove('error'), 400);
+    }
+
+    // ── Copy to clipboard ────────────────────────────
+    function copyOutput() {
+      if (currentValue === null) return;
+
+      const text = currentValue.toFixed(1);
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showCopied).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function fallbackCopy() {
+      // Legacy clipboard API
+      const el = document.createElement('textarea');
+      el.value = currentValue.toFixed(1);
+      el.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0';
+      document.body.appendChild(el);
+      el.focus();
+      el.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(el);
+      showCopied();
+    }
+
+    function showCopied() {
+      clearTimeout(feedbackTimer);
+      feedback.classList.add('show');
+      feedbackTimer = setTimeout(() => feedback.classList.remove('show'), 1400);
+    }
+
+    // ── Tap / press animation ────────────────────────
+    function triggerTap() {
+      if (currentValue === null) return;
+      outputField.classList.add('tapping');
+      setTimeout(() => outputField.classList.remove('tapping'), 120);
+      copyOutput();
+    }
+
+    // ── Event Listeners ──────────────────────────────
+    btn.addEventListener('click', convert);
+
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); convert(); }
+    });
+
+    // Touch & click on output
+    outputField.addEventListener('click', triggerTap);
+
+    outputField.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerTap();
+      }
+    });
+
+    // Focus input on load (desktop)
+    if (window.matchMedia('(hover: hover)').matches) {
+      input.focus();
+    }
+  </script>
+</body>
+</html>

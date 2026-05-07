@@ -1,0 +1,311 @@
+# PRD — Mobile KG → Half-LBS Converter
+
+## Overview
+
+Build a lightweight mobile-first web app that converts a kilogram input into:
+
+> `(kg × 2.20462) ÷ 2`
+
+The resulting value is displayed in a large output field that can be tapped to instantly copy the number to the clipboard.
+
+The app is intended primarily for mobile usage and must be optimized for touch interaction, readability, and responsiveness.
+
+The app must work as a static site deployable through GitHub Pages using a single `index.html` file containing HTML, CSS, and JavaScript.
+
+---
+
+# Functional Requirements
+
+## Input
+
+The user enters a number representing kilograms.
+
+### Requirements
+
+- Numeric keypad should appear on mobile devices
+- Decimal values must be supported
+- Conversion should only occur after pressing the button
+- Input must remain visible at all times
+- Input must include a visible label indicating the field is for kilograms
+
+### Example
+
+Input:
+`70`
+
+---
+
+## Conversion Logic
+
+Conversion only happens when the user presses the button.
+
+Formula:
+
+```text
+(kg × 2.20462) ÷ 2
+```
+
+### Output Rules
+
+- Output must round to 1 decimal place
+- Output must display only the number itself
+- Units must not be included in the copied clipboard value
+
+### Example
+
+```text
+70 kg
+→ 154.3234 lbs
+→ 77.1617
+→ displayed as 77.2
+```
+
+---
+
+# Output Field
+
+The output field must always remain visible.
+
+### Requirements
+
+- Large and touch-friendly
+- Visually distinct from the input
+- Tappable
+- Instantly copies to clipboard on tap
+- Does not require highlighting or manual selection
+- Includes a visible `lbs` label beside or near the value
+- The `lbs` label must NOT be copied to clipboard
+
+### Copy Interaction
+
+When tapped:
+
+- Copies only the numeric output value
+- Shows temporary feedback:
+  - `Copied!`
+- Feedback disappears automatically after a short delay
+
+If no valid output exists:
+- Tapping should do nothing
+
+---
+
+# Button
+
+The user presses the button to trigger the conversion.
+
+### Requirements
+
+- Large touch target
+- Clear visual feedback on press
+- Positioned in the same row as the input field
+
+Suggested label:
+
+```text
+Convert
+```
+
+---
+
+# Layout Requirements
+
+## Layout Structure
+
+### Top Row
+
+The input and button must appear in the same horizontal row.
+
+Structure:
+
+```text
+[ Input Field ] [ Convert Button ]
+```
+
+### Bottom Section
+
+The output field must appear underneath the top row.
+
+Structure:
+
+```text
+Output Value + lbs label
+```
+
+---
+
+# Positioning Requirements
+
+- Entire interface vertically centered on screen
+- Single-column overall layout
+- Optimized for one-handed mobile use
+- Comfortable spacing between sections
+- Large tap targets throughout
+
+---
+
+# Responsive Requirements
+
+## Mobile-First
+
+Primary target platform:
+- Mobile browsers
+
+The app must:
+- Fill the full visible viewport height
+- Use dynamic viewport height units to account for browser UI on mobile devices
+
+The layout should adapt cleanly across:
+- phones
+- tablets
+- desktop browsers
+
+---
+
+# Visual Design Requirements
+
+## Theme
+
+Dark mode only.
+
+### Design Direction
+
+The interface should feel:
+
+- modern
+- minimal
+- clean
+- touch-focused
+- high contrast
+- easy to read in low light
+
+The styling system should leave room for future visual enhancements such as:
+- animated backgrounds
+- gradients
+- glassmorphism
+- subtle motion effects
+- glow effects
+
+Specific colors, fonts, and stylistic implementations should be determined during development based on these requirements rather than fixed in this PRD.
+
+---
+
+# Typography
+
+Typography should prioritize:
+
+- readability
+- large sizing
+- strong visual hierarchy
+- mobile accessibility
+
+---
+
+# Interaction Design
+
+## Input
+
+The mobile keyboard should default to a numeric keypad with decimal support.
+
+---
+
+## Output Tap Interaction
+
+Tapping the output should feel immediate and tactile.
+
+Recommended interaction patterns include:
+- subtle scale feedback
+- glow feedback
+- opacity change
+- temporary copied confirmation
+
+The copied confirmation should not disrupt the layout.
+
+---
+
+# Technical Requirements
+
+## File Structure
+
+The project must use a single file:
+
+```text
+index.html
+```
+
+The file must contain:
+- HTML
+- CSS
+- JavaScript
+
+### Additional Requirements
+
+- No frameworks
+- No build tools
+- No dependencies
+- Must work on GitHub Pages
+- Must support:
+  - iOS Safari
+  - Chrome on Android
+  - desktop browsers
+
+---
+
+# Suggested Structural Hierarchy
+
+```text
+Main App Container
+├── Top Row
+│   ├── KG Input Section
+│   └── Convert Button
+├── Output Section
+│   ├── Numeric Output
+│   └── lbs Label
+└── Copy Feedback Message
+```
+
+---
+
+# Accessibility Requirements
+
+The app must include:
+
+- Large touch targets
+- Strong contrast
+- Visible focus states
+- Keyboard accessibility for button interactions
+- Clear labels for all interactive fields
+
+---
+
+# Future Expansion Considerations
+
+The structure should allow easy future additions without major restructuring, including:
+
+- animated background effects
+- particle systems
+- alternate conversion modes
+- additional units
+- gesture interactions
+- haptic-style animations
+
+---
+
+# Acceptance Criteria
+
+The app is complete when:
+
+- User enters a KG value
+- User presses Convert
+- Correct converted number appears rounded to 1 decimal place
+- Input and button appear in the same row
+- Output appears underneath
+- Output includes a visible lbs label
+- lbs label is NOT copied to clipboard
+- User taps output
+- Number copies instantly
+- “Copied!” feedback appears temporarily
+- App fills the visible mobile viewport correctly
+- Layout remains vertically centered
+- UI is large and mobile-friendly
+- Entire app functions from a single `index.html` file deployable on GitHub Pages
